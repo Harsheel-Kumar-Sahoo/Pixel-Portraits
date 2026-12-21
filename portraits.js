@@ -185,3 +185,38 @@
     if (m) { mode = m.dataset.m; choose('[data-m]', m); render() }
   });
 })();
+
+/* phones: navbar collapses behind a menu button */
+(() => {
+  I.menu = '<path d="M4 6h16M4 12h16M4 18h16"/>';
+  I.download = '<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>';
+  const head = document.querySelector('header'), row = head.querySelector('.hrow'), dl = row.querySelector('.dl');
+  dl.querySelector('summary').innerHTML = ic('download', 20) + '<span>Downloads</span>';
+  row.querySelector('.brand').insertAdjacentHTML('afterend', `<button class="nt menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${ic('menu', 24)}</button>`);
+  const btn = row.querySelector('.menu');
+  document.head.insertAdjacentHTML('beforeend', `<style>
+  header .menu{display:none}
+  @media(max-width:700px){
+    header .hrow{flex-wrap:nowrap;position:relative;justify-content:space-between}
+    header .menu{display:flex}
+    header nav,header .dl{display:none}
+    header.open .hrow{flex-wrap:wrap}
+    header.open nav{display:flex;flex-direction:column;width:100%;margin:0;order:3}
+    header.open .dl{display:block;width:100%;order:4}
+    header.open .tab span,header.open .dl summary span{display:inline}
+    header.open .dl summary{justify-content:center}
+    header.open .dl div{position:static;margin-top:8px;white-space:normal}
+    header.open{max-height:100dvh;overflow-y:auto}
+  }</style>`);
+  const set = open => {
+    head.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); btn.innerHTML = ic(open ? 'x' : 'menu', 24);
+    if (!open) dl.open = false;
+  };
+  btn.onclick = () => set(!head.classList.contains('open'));
+  document.addEventListener('click', e => {
+    if (!head.classList.contains('open') || btn.contains(e.target)) return;
+    if (!head.contains(e.target) || e.target.closest('[data-go], .dl a')) set(false);
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false) });
+})();
