@@ -102,7 +102,7 @@
 (() => {
   const by = id => document.getElementById(id);
   document.head.insertAdjacentHTML('beforeend', '<style>.dl{position:relative}.dl summary{list-style:none}.dl summary::-webkit-details-marker{display:none}.dl div{position:absolute;right:0;top:54px;z-index:30;display:grid;gap:8px;padding:10px;background:#fff;border:3px solid var(--navy);border-radius:16px;white-space:nowrap}.dl a{text-decoration:none;color:inherit}@media(max-width:560px){.dl summary span{display:none}}</style>');
-  document.querySelector('header .hrow').insertAdjacentHTML('beforeend', `<details class="dl"><summary class="nt" aria-label="Downloads">${ic('arrow', 20).replace('<svg ', '<svg style="transform:rotate(90deg)" ')}<span>Downloads</span></summary><div><a class="btn sm" href="chapter.pdf" download="Pixel-Portraits-Chapter.pdf">Download Chapter PDF</a><a class="btn sm" href="template.pdf" download="Pixel-Portraits-Template.pdf">Download Template PDF</a></div></details>`);
+  document.querySelector('header .hrow').insertAdjacentHTML('beforeend', `<details class="dl"><summary class="nt" aria-label="Downloads">${ic('arrow', 20).replace('<svg ', '<svg style="transform:rotate(90deg)" ')}<span>Downloads</span></summary><div><a class="btn sm" href="template.pdf" download="Pixel-Portraits-Template.pdf">Download Template PDF</a></div></details>`);
   const dl = document.querySelector('.dl');
   document.addEventListener('click', e => { if (!dl.contains(e.target) || e.target.closest('a')) dl.open = false });
 
